@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <script>
+      if (window.location.pathname.endsWith('/morphology')) {
+        window.location.replace(`${window.location.pathname}/${window.location.search}${window.location.hash}`);
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>واژه‌سازی · موزائیک</title>
+    <meta name="description" content="ابزار پژوهش زبان‌شناسی ریخت‌شناختی فارسی · محصولی از مجله موزائیک" />
+    <link rel="icon" type="image/png" href="./images/mosaic-tab-icon.png" />
+    <link rel="apple-touch-icon" href="./images/mosaic-tab-icon.png" />
+    <style>
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-Regular.woff2') format('woff2');
+        font-weight: 400; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-Medium.woff2') format('woff2');
+        font-weight: 500; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-DemiBold.woff2') format('woff2');
+        font-weight: 600; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-Bold.woff2') format('woff2');
+        font-weight: 700; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-ExtraBold.woff2') format('woff2');
+        font-weight: 800; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: 'Farhang2';
+        src: url('./fonts/Farhang2-Black.woff2') format('woff2');
+        font-weight: 900; font-style: normal; font-display: swap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+services:
+  elasticsearch:
+    image: elasticsearch:8.13.4
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=stemma
+      - POSTGRES_USER=stemma
+      - POSTGRES_PASSWORD=stemma
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stemma -d stemma"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      target: production
+    ports:
+      - "47291:47291"
+    volumes:
+      - ./data:/app/data
+      - ./pipeline:/app/pipeline
+      - ./api:/app/api
+      - ./alembic:/app/alembic
+      - ./alembic.ini:/app/alembic.ini
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ES_URL=http://elasticsearch:9200
+      - DATABASE_URL=postgresql+psycopg://stemma:stemma@postgres:5432/stemma
+      - PORT=47291
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "47292:47292"
+    environment:
+      - API_HOST=api
+      - API_PORT=47291
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 47292"
+    depends_on:
+      - api
+
+volumes:
+  es_data:
+    driver: local
+  pg_data:
+    driver: local

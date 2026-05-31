@@ -1,0 +1,28 @@
+# ── Core NLP ──────────────────────────────────────────────────────────────────
+hazm>=0.9.0                      # Persian tokenizer / normalizer / stemmer
+morfessor>=2.0.6                 # Unsupervised morpheme segmentation
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+sentence-transformers>=3.0.0     # Multilingual embeddings (supports Persian)
+torch>=2.0.0                     # Backend for transformers
+numpy==1.24.3                     # Hazm 0.10 pins this version
+scikit-learn>=1.4.0              # Cosine similarity, clustering
+
+# ── OCR ───────────────────────────────────────────────────────────────────────
+kraken>=5.0.0                    # Best Arabic-script OCR (>97.5% accuracy)
+Pillow>=10.0.0                   # Image handling
+
+# ── API ───────────────────────────────────────────────────────────────────────
+fastapi[all]>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9          # File uploads
+
+# ── Storage / search ──────────────────────────────────────────────────────────
+elasticsearch>=8.13.0,<9.0.0     # Passage index + KWIC search
+psycopg[binary]>=3.1.0           # PostgreSQL driver (rules DB)
+SQLAlchemy>=2.0.0                # ORM / query builder
+alembic>=1.13.0                  # Schema migrations
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0
+rich>=13.7.0                     # Pretty terminal output

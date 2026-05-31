@@ -1,0 +1,61 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.npm/
+
+# ── Data — large generated files ──────────────────────────────────────────────
+data/corpus/fa_large_word_list.txt
+data/processed/word_freq.json
+data/processed/word_list.txt
+data/processed/morfessor.model
+data/processed/morpheme_db.json
+data/processed/embeddings_cache.json
+data/processed/paradigms.json
+data/processed/discovered_rules.json
+
+# ── ML model weights ──────────────────────────────────────────────────────────
+*.model
+*.pkl
+*.pickle
+*.pt
+*.pth
+
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# ── Editor & local tooling ───────────────────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+.docker/
+
+# ── Logs & temp ──────────────────────────────────────────────────────────────
+*.log
+tmp/
+.tmp/
